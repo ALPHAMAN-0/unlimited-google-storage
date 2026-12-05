@@ -1,34 +1,38 @@
-# Documentation index
+# Unlimited Google Storage: documentation
 
-This folder holds the project documentation. Docs live in the repository next to the code.
+Unlimited Google Storage is a Next.js and PostgreSQL web app. One signed-in user links several Google
+accounts and uploads files, which go to the linked account with the most free Google Drive space. The
+app keeps an index of the files in PostgreSQL.
 
-## What is here
+## The five pillars
 
-| Path | What it holds |
-|------|---------------|
-| [architecture/](architecture/README.md) | arc42 architecture documentation, one file per section (12 sections). Start at the index. |
-| [adr/](adr/README.md) | Architecture decision records (ADRs). Index, template and one file per decision. |
-| [requirements/traceability-matrix.md](requirements/traceability-matrix.md) | Requirements traceability matrix: each requirement linked to its design, code, tests and status. |
-| [DEPLOY.md](DEPLOY.md) | Deployment guide for Vercel and Docker (existing file). |
-| [SECURITY.md](SECURITY.md) | Security review report dated 2026-10-30, including the supply-chain incident and residual risks (existing file). |
-| [releases/v1.0.0/security-hardening.tdd.md](releases/v1.0.0/security-hardening.tdd.md) | TDD evidence report for the security hardening work (existing file). |
+| # | Pillar | What it answers | Start here |
+|---|--------|-----------------|------------|
+| 1 | Docs as Code | How these docs are written, reviewed and kept current | [01-docs-as-code](01-docs-as-code/README.md) |
+| 2 | arc42 | The whole architecture, in 12 standard sections | [02-arc42](02-arc42/README.md) |
+| 3 | C4 model | Architecture diagrams: context, containers, components, code | [03-c4-model](03-c4-model/README.md) |
+| 4 | ADR (MADR) | Why each significant technical decision was made | [04-adr](04-adr/README.md) |
+| 5 | RTM | Requirement, design, code, test, and the gaps | [05-rtm](05-rtm/README.md) |
 
-The arc42 and ADR files were reconstructed from the code on 2026-12-05. Where a
-decision or date is not in the repository, the file says so.
+## Where to start
 
-## Docs as code
+| You are | Read |
+|---------|------|
+| New to the project | [arc42 §1 Introduction](02-arc42/01-introduction-and-goals.md), then [C4 Level 1](03-c4-model/01-system-context.md) and [Level 2](03-c4-model/02-container.md) |
+| About to change the code | [Docs as Code guide](01-docs-as-code/README.md) and [ADR index](04-adr/README.md) |
+| Reviewing or testing | [Traceability matrix](05-rtm/README.md) |
+| Running or deploying it | [arc42 §7 Deployment view](02-arc42/07-deployment-view.md) |
 
-These rules apply to every change in this repository.
+## Other documentation
 
-- **Location.** Docs live in the repository under `docs/`, next to the code they describe.
-- **Format.** Docs are Markdown. Diagrams are Mermaid, so they render on GitHub.
-- **Same pull request.** A change to the code that changes behaviour, structure, configuration or
-  deployment also changes the matching doc in the same pull request.
-- **Decisions.** A new architectural decision gets a new ADR in the adr folder. Never rewrite an
-  accepted ADR. To change a decision, write a new ADR that supersedes the old one, and mark the
-  old one as superseded.
-- **Requirements.** Every new requirement gets a row in the traceability matrix, with its status
-  and, where it exists, its test.
-- **Links.** Use relative links between docs files. Keep backticked paths real: they must exist
-  in the repository.
-- **Secrets.** Docs name environment variables but never contain their values.
+These files were written by the project, not by the documentation process. They are not changed by it.
+
+- [DEPLOY.md](DEPLOY.md): deployment guide for Vercel and Docker (existing file).
+- [SECURITY.md](SECURITY.md): security review report dated 2026-10-30, including the supply-chain incident and the residual risks (existing file).
+- [releases/v1.0.0/security-hardening.tdd.md](releases/v1.0.0/security-hardening.tdd.md): TDD evidence report for the security hardening work (existing file).
+
+## Status
+
+| Generated | Commit | Scope |
+|-----------|--------|-------|
+| 2026-12-06 | `0c3bc26` | Whole repository. The earlier 2026-12-05 layout was migrated into the five pillars. |
